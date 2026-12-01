@@ -1,0 +1,23 @@
+# Changelog — Clave-Inspeccion
+
+Historial. Lo más reciente primero. Nivel de evidencia: 🟢 = `git log` leído el 2026-12-01.
+
+## 2026-12-01 — Incorporación a la norma del ecosistema (TABLERO #95)
+
+- 🟢 Se agregan `CLAUDE.md`, `AI_CONTEXT.md`, `CURRENT_STATUS.md`, este `CHANGELOG.md`, `docs/` (PRD, ROADMAP, DECISIONES,
+  PENDIENTES, conocimiento, misiones), `buzon/` y `.gitignore`, según `Clave-Ecosistema/plantillas/ESTRUCTURA.md`.
+  `README.md` se conserva y gana una sección «Estructura». No se tocó código de la app.
+- 🟢 Antes, el mismo día (`b5b631c`): el orquestador propagó los hooks canónicos (`.claude/`, `.githooks/`).
+
+## Historia previa, resumida desde `git log` (autor `zetinapaulo12-jpg`, 2026-10-20 a 2026-10-27)
+
+- **2026-10-27** (`177e6be`) — Carpeta de Google Drive por defecto configurada para la subida automática.
+- **2026-10-20** (`c2cdaf4`) — Gestor de base de datos acumulativa de formularios y exportación de la «base de datos
+  maestra» `.xlsx` para Drive.
+- **2026-10-20** (`274d26a`) — Se reemplaza Apps Script por un generador de libro `.xlsx` con estilo y subida directa a Drive.
+- **2026-10-20** (`94c7bda`) — GPS y mapa interactivo de Google Maps en la información del inmueble.
+- **2026-10-20** (`f60e65b`) — Navegación inferior estilo app móvil, menú superior compacto, optimización táctil.
+- **2026-10-20** (`1218eb2`) — Mejora de UX/UI: barra de progreso, filtros por habitación, acordeones, avisos (toast).
+- **2026-10-20** (`f88bed7`) — Integración con Google Sheets y exportación directa a Excel/CSV (luego reemplazada por `274d26a`).
+- **2026-10-20** (`d317f30`) — El tipo de formulario se bloquea al elegirse; opciones múltiples marcadas en verde.
+- **2026-10-20** (`303b8cc`) — Primera versión: app web de inspección técnica de CLAVE CONSTRUCCIÓN.

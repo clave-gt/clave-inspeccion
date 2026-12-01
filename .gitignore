@@ -1,0 +1,23 @@
+# Secretos
+.env
+.env.*
+!.env.example
+
+# Buzón de salida: lo generado puede traer datos personales
+buzon/salida/*
+!buzon/salida/LEEME.md
+!buzon/salida/.gitkeep
+
+# Material de trabajo con datos
+privado/
+
+# Exportaciones de la app (datos de clientes). Patrones tomados de app.js:
+#   exportInspectionJSON()     -> <folio>_CLAVE.json
+#   exportFullDatabaseJSON()   -> Base_de_Datos_CLAVE_<fecha>.json
+*.xlsx
+*_CLAVE.json
+Base_de_Datos_CLAVE_*.json
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

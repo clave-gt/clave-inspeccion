@@ -26,3 +26,12 @@ Aplicación web interactiva para el levantamiento digital en campo y generación
 - **Firmas Digitales en Pantalla:** Pizarra táctil para firma del Inspector/Perito Colegiado y firma de conformidad del Cliente.
 - **Guardado Automático y Respaldos:** Almacenamiento local automático (`localStorage`), historial de múltiples visitas y exportación/importación en archivo `.json`.
 - **Informe Oficial Listo para PDF:** Generación instantánea del reporte membretado listo para imprimir o guardar como PDF.
+
+## Estructura
+
+Este repo sigue la estructura del ecosistema Clave (`Clave-Ecosistema/plantillas/ESTRUCTURA.md`). La arquitectura de la app
+(módulos de `app.js`, estado en `localStorage`, exportaciones, subida a Drive, dependencias por CDN) está en
+[`AI_CONTEXT.md`](AI_CONTEXT.md). Otros documentos: [`docs/PRD.md`](docs/PRD.md), [`CURRENT_STATUS.md`](CURRENT_STATUS.md),
+[`docs/PENDIENTES.md`](docs/PENDIENTES.md), [`docs/DECISIONES.md`](docs/DECISIONES.md). Lo que llega y lo que sale: `buzon/`.
+
+Se abre `index.html` en el navegador: no hay instalación ni build.

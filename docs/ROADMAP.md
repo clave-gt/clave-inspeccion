@@ -1,0 +1,13 @@
+# Roadmap — Clave-Inspeccion
+
+🟡 No hay roadmap declarado por el desarrollador externo. Lo de abajo describe lo hecho (🟢, `git log`) y lo que depende de
+decisiones de Gerencia (🟠: no se planifica hasta que se decidan; ver `docs/PRD.md` y `docs/PENDIENTES.md`).
+
+| Fase | Qué entrega | Depende de | Estado |
+|---|---|---|---|
+| 1 | App de levantamiento, informe imprimible, historial local y respaldos `.json` | — | hecha (2026-10-20) 🟢 |
+| 2 | Exportación `.xlsx` con estilo y «base de datos maestra»; subida a Drive; GPS y mapa | Fase 1 | hecha (2026-10-27) 🟢 |
+| 3 | Incorporación a la norma del ecosistema (documentos, buzón, hooks, `.gitignore`) | TABLERO #95 | hecha (2026-12-01) 🟢 |
+| 4 | Repo privado y carpeta de Drive revisada | Gerencia (#95) | pendiente |
+| 5 | Decidir persistencia, publicación, dueño del proceso, fronteras y marca | Gerencia (preguntas (a)-(d) del PRD) | pendiente (bloquea todo lo que sigue) |
+| 6 | Por definir: base gestionada, publicación en campo, integración con presupuestos / 360 | Fase 5 y Gate 2 del ecosistema | sin planificar |
