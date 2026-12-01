@@ -1,0 +1,139 @@
+#!/usr/bin/env bash
+# Un commit de riesgo sin su revisor cruzado lo dice en el mensaje. Claude revisa a Codex; Codex revisa a los demás.
+# El que sí se revisó deja el trailer `Revisado-por` (Gerencia, 2026-11-04, E68): la huella sin el texto de la revisión.
+propio="$(git rev-parse --git-dir)/hooks/commit-msg"
+[ -x "$propio" ] && { "$propio" "$@" || exit $?; }
+grep -qE "^SIN REVISIÓN DE (CODEX|CLAUDE):" "$1" && exit 0
+huella=$(git write-tree)
+
+anotar_revision() {
+    git interpret-trailers --parse "$1" 2>/dev/null | grep -q '^Revisado-por:' \
+        || git interpret-trailers --in-place --trailer "Revisado-por: $2" "$1" || true
+}
+
+# La constancia va en su propio párrafo ANTES del bloque de trailers: después, git deja de verlos (#54).
+# Sigue empezando la línea con «SIN REVISIÓN DE»: de eso dependen este hook, pre-commit y la propagación.
+anotar_sin_revision() {
+    if [ -z "$(git interpret-trailers --parse "$1" 2>/dev/null)" ]; then
+        printf '\n%s\n' "$2" >> "$1"
+        return 0
+    fi
+    COMENTARIO="$(git config core.commentChar 2>/dev/null || echo '#')" CONSTANCIA="$2" awk '
+        { l[NR] = $0; t = $0; sub(/\r$/, "", t); s[NR] = t }
+        END {
+            c = ENVIRON["COMENTARIO"]
+            fin = NR
+            # Lo que sigue a las tijeras de `git commit -v` lo descarta git: la constancia va antes.
+            for (i = 1; i <= NR; i++) if (s[i] ~ /^. -+ >8 -+$/) { fin = i - 1; break }
+            while (fin > 0 && (s[fin] == "" || substr(s[fin], 1, length(c)) == c)) fin--
+            ini = fin
+            while (ini > 1 && s[ini - 1] != "") ini--
+            for (i = 1; i <= NR; i++) {
+                if (i == ini) { print ENVIRON["CONSTANCIA"]; print "" }
+                print l[i]
+            }
+        }' "$1" > "$1.tmp" && cat "$1.tmp" > "$1"
+    rm -f "$1.tmp"
+}
+
+requiere_revision_claude() {
+    [ -f .claude/rutas_revision_cruzada.txt ] || return 0
+    while IFS= read -r patron; do
+        patron=${patron%$'\r'}
+        [ -z "$patron" ] && continue
+        case "$patron" in \#*) continue ;; esac
+        while IFS= read -r -d '' ruta; do
+            [[ "$ruta" == $patron ]] && return 0
+        done < <(git diff --cached --name-only --no-renames -z)
+    done < .claude/rutas_revision_cruzada.txt
+    return 1
+}
+
+es_propagacion_canonica() {
+    raiz=$(git rev-parse --show-toplevel)
+    [ "$(basename "$raiz")" != "Clave-Ecosistema" ] || return 1
+    eco="$(dirname "$raiz")/Clave-Ecosistema"
+    [ -d "$eco/.git" ] || return 1
+    [ -z "$(git -C "$eco" status --porcelain 2>/dev/null)" ] || return 1
+    arriba=$(git -C "$eco" rev-parse '@{u}' 2>/dev/null) || return 1
+    [ "$(git -C "$eco" rev-parse HEAD)" = "$arriba" ] || return 1
+    canonico=0
+    while IFS= read -r -d '' ruta; do
+        origen=""
+        case "$ruta" in
+            CURRENT_STATUS.md|CHANGELOG.md) continue ;;
+            .claude/verificar_handoff.sh) origen=plantillas/verificar_handoff.sh ;;
+            .claude/contexto_sesion.sh) origen=plantillas/contexto_sesion.sh ;;
+            .claude/turno_noche.md) origen=plantillas/turno_noche.md ;;
+            .claude/ultimo_trabajo.sh) origen=plantillas/ultimo_trabajo.sh ;;
+            .claude/firma_handoff.sh) origen=plantillas/firma_handoff.sh ;;
+            .claude/gerencia.md) origen=conocimiento/GERENCIA.md ;;
+            .claude/commands/consultar-codex.md) origen=plantillas/comandos/consultar-codex.md ;;
+            .claude/codex_revisar.sh) origen=plantillas/codex_revisar.sh ;;
+            .claude/claude_revisar.sh) origen=plantillas/claude_revisar.sh ;;
+            .claude/rutas_revision_cruzada.txt) origen=plantillas/rutas_revision_cruzada.txt ;;
+            .githooks/pre-commit) origen=plantillas/githooks/pre-commit ;;
+            .githooks/pre-merge-commit) origen=plantillas/githooks/pre-merge-commit ;;
+            .githooks/commit-msg) origen=plantillas/githooks/commit-msg ;;
+            *) return 1 ;;
+        esac
+        commit_origen=$(git -C "$eco" log -1 --format=%H HEAD -- "$origen")
+        [ -n "$commit_origen" ] || return 1
+        git -C "$eco" show -s --format=%B "$commit_origen" | grep -q '^SIN REVISIÓN DE ' && return 1
+        modo_destino=$(git ls-files -s -- "$ruta" | awk 'NR==1 {print $1}')
+        modo_origen=$(git -C "$eco" ls-tree HEAD -- "$origen" | awk 'NR==1 {print $1}')
+        [ -n "$modo_destino" ] && [ "$modo_destino" = "$modo_origen" ] || return 1
+        cmp -s <(git show ":$ruta") <(git -C "$eco" show "HEAD:$origen") || return 1
+        canonico=1
+    done < <(git diff --cached --name-only -z)
+    [ "$canonico" -eq 1 ]
+}
+
+es_codex=0
+{ [ -n "${CODEX_SESSION_ID:-}" ] || [ -n "${CODEX_THREAD_ID:-}" ]; } \
+    && [ -z "${CLAUDECODE:-}${CLAUDE_PROJECT_DIR:-}" ] && es_codex=1
+if es_propagacion_canonica; then
+    anotar_revision "$1" "reutilizada de Clave-Ecosistema (E58)"
+    exit 0
+fi
+if ! requiere_revision_claude \
+   && { { [ "$es_codex" -eq 1 ] && [ "${CLAVE_FORZAR_REVISION_CLAUDE:-0}" != "1" ]; } \
+        || { [ "$es_codex" -eq 0 ] && [ "${CLAVE_FORZAR_REVISION_CODEX:-0}" != "1" ]; }; }; then
+    exit 0
+fi
+if [ "$es_codex" -eq 1 ] && { requiere_revision_claude || [ "${CLAVE_FORZAR_REVISION_CLAUDE:-0}" = "1" ]; }; then
+    constancia_claude=".codex/revisiones/$huella.claude.md"
+    motivo_claude=""
+    if [ ! -f .claude/claude_revisar.sh ] || [ ! -f .claude/rutas_revision_cruzada.txt ]; then
+        motivo_claude="Infraestructura de revisión Claude incompleta (E57)."
+    elif ! command -v claude >/dev/null 2>&1; then
+        motivo_claude="Claude no está instalado en esta máquina (E57)."
+    elif [ -s "$constancia_claude" ] && sed -n '2p' "$constancia_claude" | grep -q '^SIN REVISIÓN DE CLAUDE:'; then
+        motivo_claude=$(sed -n '2s/^SIN REVISIÓN DE CLAUDE: //p' "$constancia_claude")
+    elif [ ! -s "$constancia_claude" ]; then
+        motivo_claude="No existe constancia Claude para la huella $huella (E57)."
+    fi
+    if [ -n "$motivo_claude" ]; then
+        anotar_sin_revision "$1" "SIN REVISIÓN DE CLAUDE: $motivo_claude"
+    else
+        anotar_revision "$1" "Claude, huella ${huella:0:12}"
+    fi
+    exit 0
+fi
+[ "$es_codex" -eq 1 ] && exit 0
+
+constancia=".codex/revisiones/$huella.md"
+motivo=""
+if ! command -v codex >/dev/null 2>&1; then
+    motivo="Codex no está instalado en esta máquina (E47)."
+elif [ -s "$constancia" ] && grep -q "^SIN REVISIÓN" "$constancia"; then
+    motivo=$(sed -n 's/^SIN REVISIÓN: //p' "$constancia" | head -1)
+fi
+if [ -n "$motivo" ]; then
+    anotar_sin_revision "$1" "SIN REVISIÓN DE CODEX: $motivo"
+elif [ -s "$constancia" ] && grep -q "^TOPE E58" "$constancia"; then
+    anotar_revision "$1" "Codex hasta el tope de E58 (correcciones finales sin pasada), huella ${huella:0:12}"
+elif [ -s "$constancia" ]; then
+    anotar_revision "$1" "Codex, huella ${huella:0:12}"
+fi
+exit 0
