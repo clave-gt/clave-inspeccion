@@ -2,6 +2,12 @@
 
 Historial. Lo más reciente primero. Nivel de evidencia: 🟢 = `git log` leído el 2026-12-01.
 
+## 2026-12-02 — Registro de la vuelta a privado y de la pregunta de publicación (TABLERO #99)
+
+- 🟢 Solo documentos. El repo volvió a ser público con GitHub Pages el 2026-12-02 (15:10 GT); Gerencia ordenó volver a privado
+  (M10 del ecosistema, pendiente de Gerencia). La pregunta (b) «dónde se publica» pasa a prioritaria en `docs/PRD.md` y
+  `docs/PENDIENTES.md`, con tres opciones sin decidir. `CLAUDE.md` gana la regla dura 7 (visibilidad y Pages los decide Gerencia).
+
 ## 2026-12-01 — Incorporación a la norma del ecosistema (TABLERO #95)
 
 - 🟢 Se agregan `CLAUDE.md`, `AI_CONTEXT.md`, `CURRENT_STATUS.md`, este `CHANGELOG.md`, `docs/` (PRD, ROADMAP, DECISIONES,
