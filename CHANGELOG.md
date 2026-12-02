@@ -2,6 +2,14 @@
 
 Historial. Lo más reciente primero. Nivel de evidencia: 🟢 = `git log` leído el 2026-12-01.
 
+## 2026-12-02 — Envío de cada inspección a Drive (D03) y publicación en GitHub Pages (D04)
+
+- 🟢 Nuevo `intermediario-drive/` (Apps Script: carpeta por inspección, fotos y firmas como archivos, hoja maestra única,
+  una clave por inspector) y `envio_drive.js` (clave en el teléfono, cola sin señal, reintento al volver la conexión).
+  `app.js` gana dos líneas de enganche e `index.html` una sección en el modal de Drive. Probado con servicios de Google
+  simulados y en Chromium sin red real; falta la prueba con el intermediario publicado.
+- 🟢 Gerencia publicó la app con GitHub Pages y el repo quedó público (D04, reemplaza D02).
+
 ## 2026-12-01 — Incorporación a la norma del ecosistema (TABLERO #95)
 
 - 🟢 Se agregan `CLAUDE.md`, `AI_CONTEXT.md`, `CURRENT_STATUS.md`, este `CHANGELOG.md`, `docs/` (PRD, ROADMAP, DECISIONES,

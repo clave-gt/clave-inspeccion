@@ -871,6 +871,27 @@
         </p>
       </div>
 
+      <!-- ENVÍO AUTOMÁTICO A DRIVE POR EL INTERMEDIARIO (envio_drive.js) -->
+      <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:12px; padding:14px 16px; margin-bottom:14px;">
+        <div style="font-weight:800; color:#1D4ED8; font-size:0.92rem; margin-bottom:6px;">
+          ☁️ Envío automático a la carpeta de Drive de Clave
+        </div>
+        <p id="estado-envio-drive" style="font-size:0.8rem; color:#1E3A8A; margin:0 0 10px;">🔑 Sin clave de inspector</p>
+        <label for="clave-inspector" style="display:block; font-size:0.78rem; font-weight:700; color:var(--text-secondary); margin-bottom:4px;">
+          Clave de inspector (se escribe una sola vez en este teléfono)
+        </label>
+        <input type="password" class="form-control" id="clave-inspector" autocomplete="off" placeholder="Pegá tu clave de inspector" style="margin-bottom:8px;" />
+        <details style="margin-bottom:8px;">
+          <summary style="font-size:0.76rem; color:var(--text-secondary); cursor:pointer;">Dirección del intermediario (solo si te la pasan)</summary>
+          <input type="url" class="form-control" id="intermediario-url" placeholder="https://script.google.com/macros/s/.../exec" style="margin-top:6px;" />
+        </details>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="guardarConfigEnvio()">💾 Guardar y comprobar</button>
+          <button type="button" class="btn btn-green btn-sm" onclick="enviarPendientes()">☁️ Enviar pendientes</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="borrarClaveInspector()">Borrar clave de este teléfono</button>
+        </div>
+      </div>
+
       <!-- OPCIONES DIRECTAS PARA SUBIR A GOOGLE DRIVE -->
       <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px;">
         <div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; color:var(--text-secondary); letter-spacing:0.04em;">
@@ -929,5 +950,6 @@
   <div id="toast-container" class="toast-container no-print"></div>
 
   <script src="app.js"></script>
+  <script src="envio_drive.js"></script>
 </body>
 </html>

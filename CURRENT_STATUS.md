@@ -4,35 +4,36 @@
 > Cada agente IA que cierre una ventana de trabajo debe actualizar este archivo.
 
 ## Sprint activo
-**Sprint 1** — Incorporar Clave-Inspeccion a la norma del ecosistema (TABLERO #95) y dejar a Gerencia las decisiones de fondo.
+**Sprint 2** — Guardar cada inspección en la carpeta de Drive de Clave (D03) con la app publicada en GitHub Pages (D04).
 
 ## Plan de referencia
-`docs/ROADMAP.md` — Fases 1 y 2 hechas por el desarrollador externo; Fase 3 (norma del ecosistema) hecha; Fases 4 y 5 esperan a
-Gerencia. Backlog y preguntas: `docs/PENDIENTES.md`.
+`docs/ROADMAP.md` — Fase 5b (código hecho, falta publicar el intermediario). Decisiones: `docs/DECISIONES.md` D03 y D04.
+Backlog: `docs/PENDIENTES.md`.
 
-## Última tarea completada (2026-12-01)
-- 🟢 Se incorporó el repo a la norma (#95): `CLAUDE.md` (con el bloque de handoff literal), `AI_CONTEXT.md`, `CHANGELOG.md`, `docs/`
-  (PRD, ROADMAP, DECISIONES, PENDIENTES, conocimiento, misiones), `buzon/` y `.gitignore`. `README.md` gana una sección «Estructura».
-- 🟢 No se tocó código de la app (`app.js`, `index.html`, `styles.css`, `assets/`), ni `.claude/`, ni `.githooks/`; el ID de la
-  carpeta de Drive no se copió a ningún documento.
-- 🟢 `.gitignore` ignora los `.json` exportados porque `app.js` tiene nombres reconocibles (`*_CLAVE.json`, `Base_de_Datos_CLAVE_*.json`).
-- 🟢 Hallazgo para Gerencia: `app.js` solo lee el token de Drive de `localStorage`; no hay campo en la interfaz que lo escriba.
+## Última tarea completada (2026-12-02)
+- 🟢 Gerencia eligió guardar en Drive con un intermediario de Apps Script y una clave para cada uno de los 3 inspectores (D03).
+- 🟢 Código nuevo: `intermediario-drive/Code.gs` + `appsscript.json` y `envio_drive.js`. Enganches en `app.js` (2 líneas) y una
+  sección nueva en el modal de Drive de `index.html`. Probado con Google simulado (clave buena, mala y corta; id inválido;
+  reenvío sin duplicar carpeta ni fila; fotos y firmas como archivos) y en Chromium (cola sin clave, clave mala y sin red no
+  se guardan, envío y vaciado de la cola). Falta la prueba real con el intermediario publicado.
+- 🟢 Repo público con GitHub Pages activo (`gh api`, D04). La carpeta de Drive no está compartida públicamente (permisos leídos).
+- 🟢 Hallazgo: recursión infinita al generar el `.xlsx` si la librería del CDN no carga (anotado en `PENDIENTES.md`, sin tocar).
 
-## Siguiente tarea: Gerencia cierra #95 y responde las preguntas abiertas
+## Siguiente tarea: Gerencia publica el intermediario y se prueba de punta a punta
 
-Pasar el repo a privado, revisar con quién está compartida la carpeta de Drive configurada en `app.js` y decidir lo que el
-agente no decide por su cuenta.
+1. Gerencia crea las 3 claves en Bitwarden, publica el intermediario en script.google.com y pasa la dirección `/exec`
+   (pasos en el chat del 2026-12-02 y copia en `intermediario-drive/LEEME.md`).
+2. El agente pone esa dirección en `URL_INTERMEDIARIO_POR_DEFECTO` (`envio_drive.js`), integra la rama a `main` con la
+   aprobación de Gerencia y se prueba con una inspección de prueba.
 
 ### Decisiones pendientes antes de codificar
-1. (a) Persistencia: ¿`localStorage` + `.xlsx` en Drive se mantiene como provisional, o se pasa a base gestionada (Gate 2 del ecosistema)?
-2. (b) Publicación: ¿dónde la abre el inspector en campo ahora que el repo es privado, y quién la publica?
-3. (c) Dueño del proceso y frontera con `Clave-Presupuestos` y `Clave-360` (el paquete Premium promete un tour 360° que la app solo enlaza).
-4. (d) Marca: «CLAVE CONSTRUCCIÓN» y logo propio frente a `Clave-Branding`.
-5. (f) Token de Drive: ¿quién lo emite y cómo se carga en el navegador?
+1. (c) Dueño del proceso y frontera con `Clave-Presupuestos` y `Clave-360`.
+2. (d) Marca frente a `Clave-Branding`.
+3. (g) Link con login (Cloudflare Access) y repo privado otra vez: propuesta sin decidir.
 
 ## Bloqueadores
-- [ ] Gerencia: pasar el repo a privado y revisar el uso compartido de la carpeta de Drive (#95).
-- [ ] Gerencia: respuestas a (a)-(d) y (f); sin ellas no se planifica código nuevo.
+- [ ] Gerencia: publicar el intermediario en su cuenta de Google (acción externa nueva; no la hace un agente).
+- [ ] Gerencia: aprobar la integración de la rama `claude/keen-turing-63ipb3` a `main` (Pages publica desde `main`).
 
 ## Prompt de reanudación
 
@@ -42,9 +43,11 @@ Lee AI_CONTEXT.md, CHANGELOG.md y CURRENT_STATUS.md antes de hacer nada.
 Proyecto: Clave-Inspeccion
 Directorio: /home/user/clave-inspeccion
 
-ESTADO: repo incorporado a la norma del ecosistema (#95); código de la app sin tocar; esperando respuestas de Gerencia a las preguntas de docs/PRD.md.
+ESTADO: código del envío a Drive (D03) hecho y probado con simulaciones en la rama claude/keen-turing-63ipb3; falta que
+Gerencia publique el intermediario de Apps Script y apruebe integrar la rama a main.
 
-TAREA: según lo que Gerencia haya decidido en (a)-(d) y (f), registrarlo en docs/DECISIONES.md y planificar la fase siguiente en docs/ROADMAP.md.
+TAREA: con la dirección /exec que pase Gerencia, completar URL_INTERMEDIARIO_POR_DEFECTO en envio_drive.js, integrar a
+main con su aprobación y probar de punta a punta con una inspección de prueba.
 
 NO tomes acción hasta que yo confirme.
 ```
@@ -52,26 +55,26 @@ NO tomes acción hasta que yo confirme.
 ## Modelo sugerido para siguiente tarea
 
 **Opción 1: Claude Code**
-- **Entorno:** `Nueva ventana` — la tarea es de documentación y decisiones, sin contexto previo que arrastrar.
-- **Familia de Modelo:** `Sonnet` — alcanza para documentos y registro de decisiones.
-- **Thinking:** `Off` — no hay diseño complejo.
-- **Effort:** `Medium` — hay que contrastar con el PRD y el ecosistema.
-- **Plan Mode:** `On` — se decide el rumbo antes de escribir.
-- **Complejidad:** `Tier 2` — depende de decisiones de Gerencia.
+- **Entorno:** `Misma ventana o nueva` — el contexto está en los documentos.
+- **Familia de Modelo:** `Sonnet` — es completar una constante y probar.
+- **Thinking:** `Off` — sin diseño nuevo.
+- **Effort:** `Medium` — hay que verificar en Drive que llegó todo.
+- **Plan Mode:** `Off` — el plan ya está aprobado (D03).
+- **Complejidad:** `Tier 2` — depende de Gerencia.
 
 **Opción 2: Cursor / Antigravity**
 - **Entorno:** `Nueva ventana` — abre solo este repo.
-- **Familia de Modelo:** `Gemini o Claude equivalente` — para editar documentos.
-- **Thinking:** `Off` — sin razonamiento largo.
-- **Effort:** `Medium` — revisar contra `docs/PRD.md`.
-- **Plan Mode:** `On` — no actuar sin confirmación.
-- **Complejidad:** `Tier 2` — igual que arriba.
+- **Familia de Modelo:** `Gemini o Claude equivalente`.
+- **Thinking:** `Off`.
+- **Effort:** `Medium`.
+- **Plan Mode:** `Off`.
+- **Complejidad:** `Tier 2`.
 
 ---
-*Última actualización: 2026-12-01 10:34 CST · Claude Code (worker) — incorporó el repo a la norma del ecosistema (#95).*
-**Parámetros usados:** Familia Sonnet · Thinking Off · Effort Medium · Plan Mode Off · Complejidad Tier 2 · Entorno Claude Code (nube, Linux).
+*Última actualización: 2026-12-02 16:37 CST · Claude Code (nube) — envío de cada inspección a Drive por intermediario (D03) y registro de GitHub Pages (D04).*
+**Parámetros usados:** Familia Opus · Thinking On · Effort Low · Plan Mode Off · Complejidad Tier 2 · Entorno Claude Code (nube, Linux).
 
 > **💡 Claude Code Flair:**
-> *   **Pro Tip:** Un `.gitignore` agregado después de que un archivo ya se versionó no lo quita del historial; por eso conviene crearlo antes del primer commit de datos.
+> *   **Pro Tip:** Un POST desde el navegador a Apps Script con `Content-Type: text/plain` evita la consulta previa de CORS, que Apps Script no sabe responder.
 
 <!-- El pie de arriba (firma + parámetros + Flair) se REEMPLAZA en cada cierre. Nunca se agrega debajo del anterior. -->

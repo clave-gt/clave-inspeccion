@@ -41,13 +41,15 @@ pasos manuales.
 
 ## Preguntas abiertas para Gerencia (no se deciden acá)
 
-**(a) Persistencia.** 🟢 Hoy: `localStorage` en cada teléfono + un `.xlsx` en Drive como «base de datos maestra». Choca con
+**(a) Persistencia.** ✅ **Respondida como provisional el 2026-12-02 (D03):** cada inspección va a la carpeta de Drive
+por un intermediario de Apps Script, con una clave por inspector. Lo que sigue es el planteo original. 🟢 Hoy: `localStorage` en cada teléfono + un `.xlsx` en Drive como «base de datos maestra». Choca con
 «pantallas y bases de datos antes que formularios y hojas» y con «nada depende de esta computadora» (un teléfono perdido
 o un navegador limpiado pierde las inspecciones no exportadas; 🟢 el guardado falla en silencio al llenarse la cuota).
 ¿Se mantiene como solución provisional o se pasa a base gestionada? Si es base gestionada, **la decide el ecosistema**
 (`ECOSISTEMA.md` → «Infraestructura de datos»; este repo no levanta Postgres ni Redis).
 
-**(b) Dónde se publica para usarla en campo.** 🟢 No hay URL declarada (sin GitHub Pages, verificado por el orquestador
+**(b) Dónde se publica para usarla en campo.** ✅ **Respondida el 2026-12-02 (D04):** GitHub Pages, repo público, link solo
+para inspectores. Lo que sigue es el planteo original. 🟢 No hay URL declarada (sin GitHub Pages, verificado por el orquestador
 2026-12-01) y el repo pasa a privado (orden de Gerencia, TABLERO #95). ¿Dónde la abre el inspector en el teléfono? ¿Quién
 la publica y bajo qué dominio? Opciones a evaluar por el ecosistema; no se elige acá.
 

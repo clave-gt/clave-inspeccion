@@ -2627,6 +2627,7 @@ function openSheetsConfigModal() {
   if (input) input.value = saved;
   const fnEl = document.getElementById('drive-modal-filename');
   if (fnEl) fnEl.textContent = getSafeWorkbookFilename();
+  if (typeof cargarConfigEnvioUI === 'function') cargarConfigEnvioUI();
   document.getElementById('modal-sheets-config').classList.add('open');
 }
 
@@ -3184,6 +3185,8 @@ async function uploadBlobToDriveFolder(blob, filename) {
 async function exportFinishedWorkbookAndDrive() {
   // 1. Guarda en la Base de Datos y genera la hoja .xlsx terminada
   syncCurrentToDatabaseSilent();
+  // 1b. Envía la inspección completa (datos, fotos y firmas) a Drive por el intermediario (envio_drive.js)
+  if (typeof encolarYEnviarInspeccionActual === 'function') encolarYEnviarInspeccionActual();
   const blob = createFinishedWorkbookBlob();
   const filename = getSafeWorkbookFilename();
 

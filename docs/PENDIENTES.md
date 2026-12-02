@@ -5,10 +5,11 @@ Evidencia: 🟢 verificado en el código o el `git log` el 2026-12-01; 🟡 infe
 
 ## Decisiones de Gerencia (preguntas; no se deciden acá)
 
-- [ ] **(a) Persistencia.** Hoy `localStorage` por teléfono + `.xlsx` en Drive como «base de datos maestra». Choca con
+- [x] **(a) Persistencia.** Respondida como provisional el 2026-12-02 (D03): Drive por intermediario. Queda abierto pasar a la
+  base del área en Neon cuando Gerencia lo pida. Planteo original: Hoy `localStorage` por teléfono + `.xlsx` en Drive como «base de datos maestra». Choca con
   «pantallas y bases de datos antes que formularios y hojas» y «nada depende de esta computadora». ¿Provisional o base
   gestionada? La base la decide el ecosistema (Gate 2). Ver `docs/PRD.md` (a).
-- [ ] **(b) Publicación.** No hay URL declarada y el repo pasa a privado. ¿Dónde y quién publica la app para el campo?
+- [x] **(b) Publicación.** Respondida el 2026-12-02 (D04): GitHub Pages con repo público. Planteo original: No hay URL declarada y el repo pasa a privado. ¿Dónde y quién publica la app para el campo?
 - [ ] **(c) Dueño del proceso y fronteras** con `Clave-Presupuestos` y `Clave-360` (el paquete Premium promete un tour 360° que
   la app solo enlaza). Pedir al ecosistema un análisis de frontera (`analista-frontera`) antes de construir nada.
 - [ ] **(d) Marca.** «CLAVE CONSTRUCCIÓN», logo y tipografías propios frente a `Clave-Branding`.
@@ -16,6 +17,11 @@ Evidencia: 🟢 verificado en el código o el `git log` el 2026-12-01; 🟡 infe
   carpeta de Drive configurada en `app.js`.
 - [ ] **(f) Token de Drive.** ¿Quién lo emite y cómo se pega en el navegador? 🟢 No hay campo en `index.html` para escribirlo;
   `app.js` solo lo lee de `localStorage`.
+
+- [ ] **(g) Link con login.** 🟠 Propuesta sin decidir: publicar con Cloudflare Access (solo correos de inspectores) y volver el
+  repo a privado, como Clave-Panel. Hoy cualquiera con el link de Pages abre la app (vacía).
+- [ ] **(h) Retirar la subida con token.** Con el intermediario (D03), `uploadBlobToDriveFolder` y el token de
+  `localStorage` sobran. Se retiran cuando el intermediario funcione en campo; avisar al desarrollador externo.
 
 ## Deuda técnica (🟢 observada; no se toca código en esta misión)
 
@@ -29,6 +35,11 @@ Evidencia: 🟢 verificado en el código o el `git log` el 2026-12-01; 🟡 infe
 - [ ] Sin pruebas, sin linter y sin CI. Dependencia por CDN sin verificación de integridad (`xlsx-js-style@1.2.0`): 🟢 el
   `<script>` de `index.html` no lleva atributo `integrity`.
 - [ ] Los commits del desarrollador externo no pasan por los hooks: auditar `git log` desde el ecosistema.
+
+- [ ] 🟢 **Recursión infinita sin la librería de Excel** (hallado el 2026-12-02 en una prueba sin red): si `xlsx-js-style` no
+  carga, `createFinishedWorkbookBlob` llama a `exportInspectionCSV`, que llama a `downloadFinishedExcelWorkbook`, que vuelve
+  a `createFinishedWorkbookBlob` hasta «Maximum call stack size exceeded». El envío a Drive de D03 ocurre antes y no se ve
+  afectado. Código del desarrollador externo: no se tocó.
 
 ## Ideas
 

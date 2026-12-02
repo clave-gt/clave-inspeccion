@@ -17,6 +17,8 @@ build, sin backend, sin `package.json`. Se abre `index.html`. Un solo documento 
 | `app.js` | Toda la lógica. 🟢 |
 | `styles.css` | Estilos, incluido `@media print` y la navegación inferior móvil. 🟢 |
 | `assets/logo.png` | Logo de la app. 🟢 |
+| `envio_drive.js` | Envío de cada inspección al intermediario de Drive: clave de inspector, cola sin señal y reintentos (D03, 2026-12-02). 🟢 |
+| `intermediario-drive/` | Código de Apps Script (`Code.gs`, `appsscript.json`) que se publica como aplicación web en la cuenta de Google de Clave. No corre desde el repo: se copia a script.google.com. 🟢 |
 
 ## Dependencias por CDN
 
@@ -76,10 +78,23 @@ muchas fotos el guardado puede fallar sin aviso visible al usuario.
 compartida la carpeta es un tema abierto de Gerencia (TABLERO #95). Sin token, la subida devuelve `false` y la app cae a
 descarga manual o a compartir del sistema.
 
+## Envío por el intermediario (D03, 2026-12-02)
+
+🟢 `exportFinishedWorkbookAndDrive()` llama primero a `encolarYEnviarInspeccionActual()` (`envio_drive.js`): agrega el `id`
+a la cola `clave_inspeccion_cola_envio_v1` y la envía si hay dirección del intermediario y clave de inspector. La app manda
+`{clave, inspeccion, fila}` (`fila` = `buildPayloadForFormState`) con `Content-Type: text/plain` para evitar la consulta
+previa de CORS. El intermediario valida la clave contra las propiedades `CLAVE_<NOMBRE>`, guarda cada imagen `data:image/*`
+como archivo, deja `inspeccion.json` con referencias `archivo:<nombre>` y agrega o actualiza la fila por `id` en la hoja
+maestra (la crea la primera vez y guarda `HOJA_ID`). Un reenvío manda los archivos anteriores a la papelera de Drive y
+los reescribe. Nuevas claves de `localStorage`: `clave_inspeccion_intermediario_url_v1`,
+`clave_inspeccion_clave_inspector_v1`, `clave_inspeccion_cola_envio_v1`; y cada inspección del historial gana
+`enviadoDrive`. La dirección del intermediario va en `URL_INTERMEDIARIO_POR_DEFECTO` (no es secreta).
+
 ## Qué no hay
 
-🟢 Sin pruebas automáticas, sin linter, sin CI, sin `.env`, sin servidor, sin autenticación de usuarios, sin base de datos
-compartida (cada teléfono tiene la suya).
+🟢 Sin pruebas automáticas, sin linter, sin CI, sin `.env`, sin servidor propio (el intermediario es Apps Script), sin
+login de usuarios (los inspectores se identifican con su clave al enviar), sin base de datos (lo compartido es la carpeta
+de Drive y su hoja maestra).
 
 ## Historia y autoría
 

@@ -10,4 +10,5 @@ decisiones de Gerencia (🟠: no se planifica hasta que se decidan; ver `docs/PR
 | 3 | Incorporación a la norma del ecosistema (documentos, buzón, hooks, `.gitignore`) | TABLERO #95 | hecha (2026-12-01) 🟢 |
 | 4 | Repo privado y carpeta de Drive revisada | Gerencia (#95) | pendiente |
 | 5 | Decidir persistencia, publicación, dueño del proceso, fronteras y marca | Gerencia (preguntas (a)-(d) del PRD) | pendiente (bloquea todo lo que sigue) |
+| 5b | Guardado en Drive por intermediario con clave por inspector (D03) y publicación en GitHub Pages (D04) | Gerencia, 2026-12-02 | código hecho; falta publicar el intermediario (Gerencia) |
 | 6 | Por definir: base gestionada, publicación en campo, integración con presupuestos / 360 | Fase 5 y Gate 2 del ecosistema | sin planificar |
