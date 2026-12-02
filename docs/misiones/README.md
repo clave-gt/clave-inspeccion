@@ -25,13 +25,13 @@ Regla: una misión de 🧑 está en `pendientes/` **o** en `hechas/`, nunca en l
 
 | # | Tema | Estado |
 |---|---|---|
-| — | Ninguna | |
+| M02 | Crear las claves de los 3 inspectores en Bitwarden y publicar el intermediario de Drive (D03) | pendiente (2026-12-02) |
 
 ## 🤖 Ecosistema (`ecosistema/`) — no son de Gerencia
 
 | # | Tema | Estado |
 |---|---|---|
-| — | Ninguna | |
+| M01 | Drive por intermediario y publicación con GitHub Pages: actualizar `ECOSISTEMA.md` | abierta (2026-12-02) |
 
 ## 🧑 Gerencia: hechas (`gerencia/hechas/`)
 

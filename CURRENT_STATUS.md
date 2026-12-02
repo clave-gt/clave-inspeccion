@@ -21,8 +21,8 @@ Backlog: `docs/PENDIENTES.md`.
 
 ## Siguiente tarea: Gerencia publica el intermediario y se prueba de punta a punta
 
-1. Gerencia crea las 3 claves en Bitwarden, publica el intermediario en script.google.com y pasa la dirección `/exec`
-   (pasos en el chat del 2026-12-02 y copia en `intermediario-drive/LEEME.md`).
+1. Gerencia corre la misión de Chrome **M02** (`docs/misiones/gerencia/pendientes/M02-2026-12-02-publicar-intermediario-drive.md`):
+   crea las 3 claves en Bitwarden, publica el intermediario en script.google.com y trae la dirección `/exec`.
 2. El agente pone esa dirección en `URL_INTERMEDIARIO_POR_DEFECTO` (`envio_drive.js`), integra la rama a `main` con la
    aprobación de Gerencia y se prueba con una inspección de prueba.
 
@@ -32,7 +32,7 @@ Backlog: `docs/PENDIENTES.md`.
 3. (g) Link con login (Cloudflare Access) y repo privado otra vez: propuesta sin decidir.
 
 ## Bloqueadores
-- [ ] Gerencia: publicar el intermediario en su cuenta de Google (acción externa nueva; no la hace un agente).
+- [ ] Gerencia: correr la misión M02 (publicar el intermediario en su cuenta de Google; Gerencia autoriza los permisos).
 - [ ] Gerencia: aprobar la integración de la rama `claude/keen-turing-63ipb3` a `main` (Pages publica desde `main`).
 
 ## Prompt de reanudación
@@ -71,7 +71,7 @@ NO tomes acción hasta que yo confirme.
 - **Complejidad:** `Tier 2`.
 
 ---
-*Última actualización: 2026-12-02 16:37 CST · Claude Code (nube) — envío de cada inspección a Drive por intermediario (D03) y registro de GitHub Pages (D04).*
+*Última actualización: 2026-12-02 16:50 CST · Claude Code (nube) — envío a Drive por intermediario (D03), GitHub Pages (D04) y misión de Chrome M02.*
 **Parámetros usados:** Familia Opus · Thinking On · Effort Low · Plan Mode Off · Complejidad Tier 2 · Entorno Claude Code (nube, Linux).
 
 > **💡 Claude Code Flair:**
