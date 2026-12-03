@@ -2,6 +2,13 @@
 
 Historial. Lo más reciente primero. Nivel de evidencia: 🟢 = `git log` leído el 2026-12-01.
 
+## 2026-12-03 — Publicación en el VPS de Clave-Bot (D05)
+
+- 🟢 Solo documentos y misiones. Gerencia decidió montar la app en el VPS de InterServer de Clave-Bot (D05, reemplaza D04),
+  en `inspeccion.claveinmuebles.com` con login por correo (Cloudflare Access). Misiones M03 (Chrome, Cloudflare, en dos
+  partes) y M04 (sesión de Clave-Bot, montaje en el VPS). Se integró `main` (#99 del ecosistema) en la rama de trabajo.
+- 🟢 Gerencia informó que la app ya sube a Drive cuando el usuario tiene acceso a la carpeta; la M02 queda en espera.
+
 ## 2026-12-02 — Envío de cada inspección a Drive (D03) y publicación en GitHub Pages (D04)
 
 - 🟢 Nuevo `intermediario-drive/` (Apps Script: carpeta por inspección, fotos y firmas como archivos, hoja maestra única,
@@ -9,6 +16,12 @@ Historial. Lo más reciente primero. Nivel de evidencia: 🟢 = `git log` leído
   `app.js` gana dos líneas de enganche e `index.html` una sección en el modal de Drive. Probado con servicios de Google
   simulados y en Chromium sin red real; falta la prueba con el intermediario publicado.
 - 🟢 Gerencia publicó la app con GitHub Pages y el repo quedó público (D04, reemplaza D02).
+
+## 2026-12-02 — Registro de la vuelta a privado y de la pregunta de publicación (TABLERO #99)
+
+- 🟢 Solo documentos. El repo volvió a ser público con GitHub Pages el 2026-12-02 (15:10 GT); Gerencia ordenó volver a privado
+  (M10 del ecosistema, pendiente de Gerencia). La pregunta (b) «dónde se publica» pasa a prioritaria en `docs/PRD.md` y
+  `docs/PENDIENTES.md`, con tres opciones sin decidir. `CLAUDE.md` gana la regla dura 7 (visibilidad y Pages los decide Gerencia).
 
 ## 2026-12-01 — Incorporación a la norma del ecosistema (TABLERO #95)
 

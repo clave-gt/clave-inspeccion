@@ -19,3 +19,15 @@
 - 🔵 Desde el navegador, un POST a una aplicación web de Apps Script con `Content-Type: text/plain` evita la consulta previa
   de CORS (que Apps Script no responde) y lee bien la respuesta JSON. 🟢 Aplicado en `envio_drive.js`; falta probarlo
   contra el intermediario publicado.
+
+## Ampliación 2026-12-03 — publicación en el VPS de Clave-Bot (D05, responde #99)
+
+- 🟢 Gerencia: «montemos la app en vps». La app se sirve desde el Caddy del VPS de Clave-Bot en
+  `inspeccion.claveinmuebles.com`, detrás de Cloudflare Access (login por correo; solo ese subdominio en nube naranja), y el
+  VPS se actualiza desde `main` con una deploy key de solo lectura. Con eso el repo puede volver a privado (M10 del
+  ecosistema) **después** de que la app responda en el VPS. Reemplaza lo dicho arriba sobre GitHub Pages.
+- Qué actualizar en `ECOSISTEMA.md` cuando la M04 termine: fila «VPS de producción» (Clave-Bot también sirve
+  Clave-Inspeccion), fila de Clave-Inspeccion en «Stack por repo» (publicación) y la fila #99 del tablero (la orden de
+  privado ya tiene alternativa de publicación, E103).
+- 🟢 Gerencia informó el 2026-12-03 que la app ya sube a Drive cuando el usuario tiene acceso a la carpeta, que ahora está
+  dentro de otra carpeta compartida. El intermediario de Apps Script (D03) queda en espera.

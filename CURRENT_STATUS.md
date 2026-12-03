@@ -4,36 +4,39 @@
 > Cada agente IA que cierre una ventana de trabajo debe actualizar este archivo.
 
 ## Sprint activo
-**Sprint 2** — Guardar cada inspección en la carpeta de Drive de Clave (D03) con la app publicada en GitHub Pages (D04).
+**Sprint 2** — Publicar la app en el VPS de Clave-Bot con login por correo y volver el repo a privado (D05, TABLERO #99 y #95).
 
 ## Plan de referencia
-`docs/ROADMAP.md` — Fase 5b (código hecho, falta publicar el intermediario). Decisiones: `docs/DECISIONES.md` D03 y D04.
-Backlog: `docs/PENDIENTES.md`.
+`docs/ROADMAP.md` — Fase 5c. Decisiones: `docs/DECISIONES.md` D05 (publicación) y D03 (intermediario de Drive, en espera).
+Backlog: `docs/PENDIENTES.md`. Misiones: `docs/misiones/README.md`.
 
-## Última tarea completada (2026-12-02)
-- 🟢 Gerencia eligió guardar en Drive con un intermediario de Apps Script y una clave para cada uno de los 3 inspectores (D03).
-- 🟢 Código nuevo: `intermediario-drive/Code.gs` + `appsscript.json` y `envio_drive.js`. Enganches en `app.js` (2 líneas) y una
-  sección nueva en el modal de Drive de `index.html`. Probado con Google simulado (clave buena, mala y corta; id inválido;
-  reenvío sin duplicar carpeta ni fila; fotos y firmas como archivos) y en Chromium (cola sin clave, clave mala y sin red no
-  se guardan, envío y vaciado de la cola). Falta la prueba real con el intermediario publicado.
-- 🟢 Repo público con GitHub Pages activo (`gh api`, D04). La carpeta de Drive no está compartida públicamente (permisos leídos).
-- 🟢 Hallazgo: recursión infinita al generar el `.xlsx` si la librería del CDN no carga (anotado en `PENDIENTES.md`, sin tocar).
+## Última tarea completada (2026-12-03)
+- 🟢 Gerencia decidió montar la app en el VPS de InterServer de Clave-Bot (D05). Se consultaron los documentos del ecosistema
+  (`ECOSISTEMA.md` → «VPS de producción», fila #99) y de Clave-Bot (`deploy/vps/Caddyfile`, `docker-compose.yml`,
+  `infraestructura-vps.md`): Caddy ya publica `chat.` y `n8n.claveinmuebles.com`; al VPS solo se entra por Tailscale.
+- 🟢 Misiones escritas: **M03** (Chrome, Cloudflare: DNS y Access en dos partes) y **M04** (sesión de Clave-Bot: llave de solo
+  lectura, clon de `main`, actualización cada 5 min, bloque de Caddy que solo acepta Cloudflare y sirve solo los archivos de la app).
+- 🟢 Gerencia informó que la app ya sube a Drive cuando el usuario tiene acceso a la carpeta; la M02 (intermediario) queda en espera.
+- 🟢 Se integró `main` (registro de #99 y regla dura 7 de `CLAUDE.md`) en la rama `claude/keen-turing-63ipb3`.
+- Antes (2026-12-02): código del intermediario de Drive (D03) probado con simulaciones; GitHub Pages registrado (D04, ya reemplazado).
 
-## Siguiente tarea: Gerencia publica el intermediario y se prueba de punta a punta
+## Siguiente tarea: Gerencia corre M03 Parte 1 → M04 → M03 Parte 2 → M10 del ecosistema
 
-1. Gerencia corre la misión de Chrome **M02** (`docs/misiones/gerencia/pendientes/M02-2026-12-02-publicar-intermediario-drive.md`):
-   crea las 3 claves en Bitwarden, publica el intermediario en script.google.com y trae la dirección `/exec`.
-2. El agente pone esa dirección en `URL_INTERMEDIARIO_POR_DEFECTO` (`envio_drive.js`), integra la rama a `main` con la
-   aprobación de Gerencia y se prueba con una inspección de prueba.
+1. **M03 Parte 1** (Chrome): registro `inspeccion` en nube gris y aplicación de Access con los correos de los inspectores.
+2. **M04** (Claude Code en Clave-Bot, en la Minisforum con Tailscale): montaje en el VPS; esperar «M04 terminada».
+3. **M03 Parte 2** (Chrome): nube naranja, SSL estricto solo para el subdominio y prueba del login.
+4. **M10 del ecosistema:** repo a privado, recién cuando la app abra en el VPS.
+5. Sesión de Clave-Inspeccion: verificar con los reportes, mover las misiones a `hechas/` y avisar al desarrollador externo de
+   la dirección nueva.
 
 ### Decisiones pendientes antes de codificar
-1. (c) Dueño del proceso y frontera con `Clave-Presupuestos` y `Clave-360`.
-2. (d) Marca frente a `Clave-Branding`.
-3. (g) Link con login (Cloudflare Access) y repo privado otra vez: propuesta sin decidir.
+1. ¿Se pausa el intermediario de Drive (D03, M02) ahora que la app sube sola? Recomendado: sí, sin borrar el código.
+2. Login: se aplica el código por correo (Cloudflare Access), recomendado; Gerencia no eligió entre ese y usuario y contraseña.
+3. (c) Dueño del proceso y fronteras con `Clave-Presupuestos` y `Clave-360`; (d) marca frente a `Clave-Branding`.
 
 ## Bloqueadores
-- [ ] Gerencia: correr la misión M02 (publicar el intermediario en su cuenta de Google; Gerencia autoriza los permisos).
-- [ ] Gerencia: aprobar la integración de la rama `claude/keen-turing-63ipb3` a `main` (Pages publica desde `main`).
+- [ ] Gerencia: correr M03 y M04 (M04 necesita la computadora con Tailscale; el VPS no se alcanza desde la nube).
+- [ ] Gerencia: aprobar la integración de la rama `claude/keen-turing-63ipb3` a `main` (documentos de D03–D05 y el código del intermediario).
 
 ## Prompt de reanudación
 
@@ -43,11 +46,11 @@ Lee AI_CONTEXT.md, CHANGELOG.md y CURRENT_STATUS.md antes de hacer nada.
 Proyecto: Clave-Inspeccion
 Directorio: /home/user/clave-inspeccion
 
-ESTADO: código del envío a Drive (D03) hecho y probado con simulaciones en la rama claude/keen-turing-63ipb3; falta que
-Gerencia publique el intermediario de Apps Script y apruebe integrar la rama a main.
+ESTADO: D05 decidida (app en el VPS de Clave-Bot, inspeccion.claveinmuebles.com, login por correo con Cloudflare Access);
+misiones M03 (Chrome) y M04 (sesión de Clave-Bot) escritas y sin correr; rama claude/keen-turing-63ipb3 sin integrar a main.
 
-TAREA: con la dirección /exec que pase Gerencia, completar URL_INTERMEDIARIO_POR_DEFECTO en envio_drive.js, integrar a
-main con su aprobación y probar de punta a punta con una inspección de prueba.
+TAREA: con los reportes de M03 y M04, verificar que https://inspeccion.claveinmuebles.com pide el login y abre la app, mover las
+misiones a hechas/, actualizar D05 y avisar al ecosistema (M01) para la fila #99.
 
 NO tomes acción hasta que yo confirme.
 ```
@@ -71,10 +74,10 @@ NO tomes acción hasta que yo confirme.
 - **Complejidad:** `Tier 2`.
 
 ---
-*Última actualización: 2026-12-02 16:50 CST · Claude Code (nube) — envío a Drive por intermediario (D03), GitHub Pages (D04) y misión de Chrome M02.*
+*Última actualización: 2026-12-03 10:00 CST · Claude Code (nube) — publicación en el VPS de Clave-Bot (D05) y misiones M03 y M04.*
 **Parámetros usados:** Familia Opus · Thinking On · Effort Low · Plan Mode Off · Complejidad Tier 2 · Entorno Claude Code (nube, Linux).
 
 > **💡 Claude Code Flair:**
-> *   **Pro Tip:** Un POST desde el navegador a Apps Script con `Content-Type: text/plain` evita la consulta previa de CORS, que Apps Script no sabe responder.
+> *   **Pro Tip:** Caddy emite el certificado aunque ninguna ruta del sitio responda: el desafío de Let's Encrypt se atiende antes que los `handle`, por eso conviene emitirlo con la nube gris y encender el proxy después.
 
 <!-- El pie de arriba (firma + parámetros + Flair) se REEMPLAZA en cada cierre. Nunca se agrega debajo del anterior. -->

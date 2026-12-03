@@ -25,13 +25,15 @@ Regla: una misión de 🧑 está en `pendientes/` **o** en `hechas/`, nunca en l
 
 | # | Tema | Estado |
 |---|---|---|
-| M02 | Crear las claves de los 3 inspectores en Bitwarden y publicar el intermediario de Drive (D03) | pendiente (2026-12-02) |
+| M02 | Crear las claves de los 3 inspectores en Bitwarden y publicar el intermediario de Drive (D03) | en espera: la app ya sube a Drive sola (2026-12-03); falta que Gerencia diga si se pausa |
+| M03 | Cloudflare: dirección `inspeccion.claveinmuebles.com` y login por correo (D05). Dos partes | pendiente (2026-12-03) |
+| M04 | Sesión de Clave-Bot: montar la app en el VPS (Caddy, llave de solo lectura, actualización cada 5 min) (D05) | pendiente (2026-12-03), entre la Parte 1 y la Parte 2 de la M03 |
 
 ## 🤖 Ecosistema (`ecosistema/`) — no son de Gerencia
 
 | # | Tema | Estado |
 |---|---|---|
-| M01 | Drive por intermediario y publicación con GitHub Pages: actualizar `ECOSISTEMA.md` | abierta (2026-12-02) |
+| M01 | Publicación en el VPS de Clave-Bot (D05, reemplaza Pages) y Drive: actualizar `ECOSISTEMA.md` y la fila #99 | abierta (2026-12-02, ampliada 2026-12-03) |
 
 ## 🧑 Gerencia: hechas (`gerencia/hechas/`)
 

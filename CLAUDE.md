@@ -32,6 +32,8 @@ y subida directa a una carpeta de Drive.
    ecosistema (`Clave-Ecosistema`). Un agente que trabaje acá revisa `git log` antes de asumir que el código sigue como
    lo documenta `AI_CONTEXT.md`.
 6. **`.claude/` y `.githooks/` no se editan acá**: los propaga el ecosistema.
+7. **La visibilidad del repo y su publicación las decide Gerencia:** no se cambia la visibilidad ni se activa GitHub Pages
+   desde una sesión ni sin decisión escrita en `docs/DECISIONES.md`.
 
 ## Reglas del ecosistema
 

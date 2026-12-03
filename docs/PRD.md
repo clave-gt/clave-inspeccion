@@ -48,10 +48,21 @@ o un navegador limpiado pierde las inspecciones no exportadas; 🟢 el guardado 
 ¿Se mantiene como solución provisional o se pasa a base gestionada? Si es base gestionada, **la decide el ecosistema**
 (`ECOSISTEMA.md` → «Infraestructura de datos»; este repo no levanta Postgres ni Redis).
 
-**(b) Dónde se publica para usarla en campo.** ✅ **Respondida el 2026-12-02 (D04):** GitHub Pages, repo público, link solo
-para inspectores. Lo que sigue es el planteo original. 🟢 No hay URL declarada (sin GitHub Pages, verificado por el orquestador
-2026-12-01) y el repo pasa a privado (orden de Gerencia, TABLERO #95). ¿Dónde la abre el inspector en el teléfono? ¿Quién
-la publica y bajo qué dominio? Opciones a evaluar por el ecosistema; no se elige acá.
+**(b) Dónde se publica para usarla en campo.** ✅ **Respondida el 2026-12-03 (D05):** en el VPS de InterServer de
+Clave-Bot, con la dirección `inspeccion.claveinmuebles.com` detrás de Cloudflare Access (login por correo) y el repo de
+vuelta a privado. Reemplaza D04 (GitHub Pages). Lo que sigue es el planteo de #99, que queda como historia.
+Planteo de #99: 🟢 (`gh api`, 2026-12-02) El repo volvió a ser
+**público** el 2026-12-02 a las 15:10 GT, con **GitHub Pages activado**; el 2026-12-01 a las 10:42 había quedado privado.
+Quién lo cambió no está verificado (lo lee la misión de Chrome M10 del ecosistema). Gerencia ordenó **volver a privado**; lo
+hace Gerencia con la M10, no una sesión. 🔵 **Conocimiento general:** en el plan gratis, Pages solo sirve repos públicos, así
+que al volver a privado la app deja de publicarse ahí. Lección E102: una orden de visibilidad sin alternativa de publicación
+se revierte. Opciones **sin decidir** (las decide Gerencia):
+
+1. Cloudflare Pages u otro hosting estático gratis que acepte repos privados (🔵 a verificar en la página oficial).
+2. Abrir `index.html` desde el Drive o el teléfono, sin hosting.
+3. Volver a público como excepción escrita en `docs/DECISIONES.md`.
+
+Si la app se usa en campo desde Pages, hay que **avisar al desarrollador externo antes del cambio**.
 
 **(c) Dueño del proceso y fronteras.** ¿Quién es el dueño del proceso de inspección? ¿Dónde termina este repo y empieza
 `Clave-Presupuestos` (de un hallazgo a una cotización)? ¿Y `Clave-360`? 🟢 El paquete Premium **promete** un tour 360°

@@ -9,7 +9,14 @@ Evidencia: 🟢 verificado en el código o el `git log` el 2026-12-01; 🟡 infe
   base del área en Neon cuando Gerencia lo pida. Planteo original: Hoy `localStorage` por teléfono + `.xlsx` en Drive como «base de datos maestra». Choca con
   «pantallas y bases de datos antes que formularios y hojas» y «nada depende de esta computadora». ¿Provisional o base
   gestionada? La base la decide el ecosistema (Gate 2). Ver `docs/PRD.md` (a).
-- [x] **(b) Publicación.** Respondida el 2026-12-02 (D04): GitHub Pages con repo público. Planteo original: No hay URL declarada y el repo pasa a privado. ¿Dónde y quién publica la app para el campo?
+- [x] **(b) Publicación.** Respondida el 2026-12-03 (D05): VPS de Clave-Bot detrás de Cloudflare Access, repo privado.
+  Falta ejecutarlo (misiones M03 y M04). Planteo de #99:
+   🟢 El repo volvió a ser público con GitHub Pages el 2026-12-02 (15:10 GT);
+  Gerencia ordenó volver a privado (lo hace con la M10 del ecosistema; quién lo cambió no está verificado). Sin alternativa de
+  publicación la orden se revierte (E102). Opciones sin decidir: (1) Cloudflare Pages u otro hosting estático gratis que acepte
+  repos privados (🔵 verificar en la página oficial); (2) abrir `index.html` desde el Drive o el teléfono, sin hosting;
+  (3) volver a público como excepción escrita. Si se usa en campo desde Pages, avisar al desarrollador externo antes del
+  cambio. Ver `docs/PRD.md` (b).
 - [ ] **(c) Dueño del proceso y fronteras** con `Clave-Presupuestos` y `Clave-360` (el paquete Premium promete un tour 360° que
   la app solo enlaza). Pedir al ecosistema un análisis de frontera (`analista-frontera`) antes de construir nada.
 - [ ] **(d) Marca.** «CLAVE CONSTRUCCIÓN», logo y tipografías propios frente a `Clave-Branding`.
@@ -18,8 +25,7 @@ Evidencia: 🟢 verificado en el código o el `git log` el 2026-12-01; 🟡 infe
 - [ ] **(f) Token de Drive.** ¿Quién lo emite y cómo se pega en el navegador? 🟢 No hay campo en `index.html` para escribirlo;
   `app.js` solo lo lee de `localStorage`.
 
-- [ ] **(g) Link con login.** 🟠 Propuesta sin decidir: publicar con Cloudflare Access (solo correos de inspectores) y volver el
-  repo a privado, como Clave-Panel. Hoy cualquiera con el link de Pages abre la app (vacía).
+- [x] **(g) Link con login.** Decidido el 2026-12-03 (D05): Cloudflare Access delante del VPS.
 - [ ] **(h) Retirar la subida con token.** Con el intermediario (D03), `uploadBlobToDriveFolder` y el token de
   `localStorage` sobran. Se retiran cuando el intermediario funcione en campo; avisar al desarrollador externo.
 

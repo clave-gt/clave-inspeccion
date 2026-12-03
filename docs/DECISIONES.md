@@ -39,3 +39,19 @@ Una entrada por decisión, numerada `D##`. No se borra ninguna: si cambia, se ag
   teléfono y en Drive). 🟢 La carpeta de Drive configurada no está compartida públicamente (permisos leídos el
   2026-12-02: dos cuentas de Clave y el correo del desarrollador externo). Por eso el intermediario exige clave. Pasar a un
   link con login (Cloudflare Access) queda como pendiente, sin decidir.
+
+## D05 — La app se publica en el VPS de Clave-Bot, con login por correo (Cloudflare Access), y el repo vuelve a privado (reemplaza D04)
+- **Fecha:** 2026-12-03 · **Decidió:** Gerencia («montemos la app en vps»). El login por correo con Cloudflare Access es la
+  opción que el agente recomendó; Gerencia no eligió entre esa y usuario y contraseña en Caddy, así que se puede cambiar
+  antes de correr la M03 sin rehacer el montaje.
+- **Contexto:** #99 del ecosistema: Gerencia ordenó volver a privado, y en el plan gratis eso apaga GitHub Pages (E103: una
+  orden de visibilidad sin alternativa de publicación se revierte). 🟢 El VPS de Clave-Bot (InterServer, 2 núcleos, 8 GB)
+  ya publica `chat.` y `n8n.claveinmuebles.com` con Caddy y usaba unos 12 GB de 156 (auditoría 2026-11).
+- **Decisión:** Caddy del VPS sirve solo los archivos de la app (`index.html`, `app.js`, `styles.css`, `assets/`) en
+  `inspeccion.claveinmuebles.com`. El VPS descarga `main` del repo con una llave de solo lectura cada pocos minutos.
+  Cloudflare (nube naranja, solo para ese subdominio) pide el correo de cada inspector y le manda un código; Caddy rechaza
+  todo lo que no venga de Cloudflare. `chat.` y `n8n.` siguen en «solo DNS» (decisión de Clave-Bot del 2026-10-10).
+- **Consecuencias:** costo $0. El cambio de Caddy lo hace una sesión de Clave-Bot (dueño del VPS) desde una computadora con
+  Tailscale, validando la configuración antes de recargar para no tumbar el chat de clientes. El repo vuelve a privado
+  (M10 del ecosistema) **después** de que la app responda en el VPS. Las inspecciones siguen yendo a Drive como hoy.
+  Misiones: M03 (Chrome, Cloudflare) y M04 (sesión de Clave-Bot, VPS).
