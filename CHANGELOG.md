@@ -5,9 +5,9 @@ Historial. Lo más reciente primero. Nivel de evidencia: 🟢 = `git log` leído
 ## 2026-12-03 — Publicación en el VPS de Clave-Bot (D05)
 
 - 🟢 Solo documentos y misiones. Gerencia decidió montar la app en el VPS de InterServer de Clave-Bot (D05, reemplaza D04),
-  en `inspeccion.claveinmuebles.com` con login por correo (Cloudflare Access). Misiones M03 (Chrome, Cloudflare, en dos
-  partes) y M04 (sesión de Clave-Bot, montaje en el VPS). Se integró `main` (#99 del ecosistema) en la rama de trabajo.
+  en `inspeccion.claveinmuebles.com`. Misiones M03 (Chrome, Cloudflare) y M04 (sesión de Clave-Bot, montaje en el VPS). Se integró `main` (#99 del ecosistema) en la rama de trabajo.
 - 🟢 Gerencia informó que la app ya sube a Drive cuando el usuario tiene acceso a la carpeta; la M02 queda en espera.
+- 🟢 D06, el mismo día: sin login. La M03 queda solo como registro DNS y la M04 sirve la app abierta (solo sus archivos).
 
 ## 2026-12-02 — Envío de cada inspección a Drive (D03) y publicación en GitHub Pages (D04)
 

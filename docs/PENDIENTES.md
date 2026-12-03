@@ -25,7 +25,10 @@ Evidencia: 🟢 verificado en el código o el `git log` el 2026-12-01; 🟡 infe
 - [ ] **(f) Token de Drive.** ¿Quién lo emite y cómo se pega en el navegador? 🟢 No hay campo en `index.html` para escribirlo;
   `app.js` solo lo lee de `localStorage`.
 
-- [x] **(g) Link con login.** Decidido el 2026-12-03 (D05): Cloudflare Access delante del VPS.
+- [ ] **(g) Link con login.** 2026-12-03: D05 lo proponía con Cloudflare Access y D06 lo descartó por ahora (link abierto).
+  Si vuelve, Gerencia pidió que agregar o quitar inspectores sea una **pantalla**, no una lista escrita a mano: propuesta
+  🟠 sin decidir, pantalla «Administrar inspectores» solo para info@clave.gt que cambia el grupo de Access por medio de n8n en
+  el VPS, o un grupo de Google si los inspectores tienen `@clave.gt`.
 - [ ] **(h) Retirar la subida con token.** Con el intermediario (D03), `uploadBlobToDriveFolder` y el token de
   `localStorage` sobran. Se retiran cuando el intermediario funcione en campo; avisar al desarrollador externo.
 

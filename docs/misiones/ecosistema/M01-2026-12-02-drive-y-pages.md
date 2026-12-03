@@ -23,8 +23,8 @@
 ## Ampliación 2026-12-03 — publicación en el VPS de Clave-Bot (D05, responde #99)
 
 - 🟢 Gerencia: «montemos la app en vps». La app se sirve desde el Caddy del VPS de Clave-Bot en
-  `inspeccion.claveinmuebles.com`, detrás de Cloudflare Access (login por correo; solo ese subdominio en nube naranja), y el
-  VPS se actualiza desde `main` con una deploy key de solo lectura. Con eso el repo puede volver a privado (M10 del
+  `inspeccion.claveinmuebles.com`, **abierta para quien tenga el link** (D06 corrigió el mismo día el login de D05) y en
+  «DNS only» como `chat.` y `n8n.`; el VPS se actualiza desde `main` con una deploy key de solo lectura. Con eso el repo puede volver a privado (M10 del
   ecosistema) **después** de que la app responda en el VPS. Reemplaza lo dicho arriba sobre GitHub Pages.
 - Qué actualizar en `ECOSISTEMA.md` cuando la M04 termine: fila «VPS de producción» (Clave-Bot también sirve
   Clave-Inspeccion), fila de Clave-Inspeccion en «Stack por repo» (publicación) y la fila #99 del tablero (la orden de

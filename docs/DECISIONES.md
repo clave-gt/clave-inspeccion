@@ -55,3 +55,14 @@ Una entrada por decisión, numerada `D##`. No se borra ninguna: si cambia, se ag
   Tailscale, validando la configuración antes de recargar para no tumbar el chat de clientes. El repo vuelve a privado
   (M10 del ecosistema) **después** de que la app responda en el VPS. Las inspecciones siguen yendo a Drive como hoy.
   Misiones: M03 (Chrome, Cloudflare) y M04 (sesión de Clave-Bot, VPS).
+
+## D06 — La app en el VPS queda abierta: sin login (corrige D05)
+- **Fecha:** 2026-12-03 · **Decidió:** Gerencia («olvidemos el acceso, que el que tenga el link pueda usar la app, ahorita solo
+  necesito migrar la app a vps»).
+- **Decisión:** no se usa Cloudflare Access ni usuario y contraseña. El registro `inspeccion` queda en «DNS only» y Caddy sirve
+  la app a quien tenga el link, solo con los archivos de la app (`index.html`, `app.js`, `envio_drive.js`, `styles.css`,
+  `assets/`). Lo demás de D05 sigue: VPS de Clave-Bot, `inspeccion.claveinmuebles.com`, actualización desde `main` con llave de
+  solo lectura y repo de vuelta a privado.
+- **Consecuencias:** 🟢 la app no guarda datos en el servidor: cada inspección queda en el teléfono y la sube a Drive quien tenga
+  acceso a la carpeta, así que abrir el link no expone inspecciones. Administrar usuarios desde una pantalla queda para cuando
+  Gerencia lo pida (`docs/PENDIENTES.md`).
